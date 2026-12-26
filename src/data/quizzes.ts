@@ -1,0 +1,122 @@
+import type { QuizPack } from '../types';
+import { ASSESSMENT_QUESTIONS } from './assessment';
+
+const byModule = (moduleId: string) =>
+  ASSESSMENT_QUESTIONS.filter((q) => q.moduleId === moduleId);
+
+export const QUIZ_PACKS: QuizPack[] = [
+  {
+    id: 'quiz-banking-basics',
+    title: 'Banking Basics & Safe Accounts',
+    description: 'Check your understanding of BSBDA, KYC, passbooks, DICGC insurance, and IFSC codes.',
+    moduleId: 'banking-basics',
+    level: 'Beginner',
+    durationMinutes: 4,
+    questions: byModule('banking-basics'),
+  },
+  {
+    id: 'quiz-digital-payments',
+    title: 'UPI & Digital Payments Safety',
+    description: 'Master QR safety, NEFT/IMPS/RTGS, AutoPay mandates, failed transfers, and tokenization.',
+    moduleId: 'digital-payments',
+    level: 'Beginner',
+    durationMinutes: 4,
+    questions: byModule('digital-payments'),
+  },
+  {
+    id: 'quiz-saving-budgeting',
+    title: 'Smart Budgeting & Emergency Funds',
+    description: 'Practice the 50/30/20 rule, sinking funds, payday automation, and stopping silent leaks.',
+    moduleId: 'saving-budgeting',
+    level: 'Beginner',
+    durationMinutes: 4,
+    questions: byModule('saving-budgeting'),
+  },
+  {
+    id: 'quiz-loans-credit',
+    title: 'Credit Cards, Scores & Loans',
+    description: 'Test flat vs reducing rates, CIBIL habits, minimum-due traps, and Avalanche payoff order.',
+    moduleId: 'loans-credit',
+    level: 'Intermediate',
+    durationMinutes: 5,
+    questions: byModule('loans-credit'),
+  },
+  {
+    id: 'quiz-investing-foundations',
+    title: 'Compounding, Inflation & Safe Schemes',
+    description: 'Check Rule of 72, real returns, PPF timing, gold making charges, and scam spotting.',
+    moduleId: 'investing-foundations',
+    level: 'Intermediate',
+    durationMinutes: 5,
+    questions: byModule('investing-foundations'),
+  },
+  {
+    id: 'quiz-mutual-funds',
+    title: 'Mutual Funds, SIP & Markets',
+    description: 'Evaluate Direct vs Regular plans, NAV myths, rupee-cost averaging, CDSL/NSDL, and F&O risk.',
+    moduleId: 'mutual-funds-markets',
+    level: 'Intermediate',
+    durationMinutes: 5,
+    questions: byModule('mutual-funds-markets'),
+  },
+  {
+    id: 'quiz-insurance',
+    title: 'Insurance & Claim Protection',
+    description: 'Review term cover, room-rent caps, third-party motor rules, free-look rights, and cashless claims.',
+    moduleId: 'insurance-protection',
+    level: 'Intermediate',
+    durationMinutes: 5,
+    questions: byModule('insurance-protection'),
+  },
+  {
+    id: 'quiz-taxes',
+    title: 'Salary Slips, Taxes & ITR Filing',
+    description: 'Navigate CTC vs in-hand, FY vs AY, AIS/26AS checks, e-Verification, and TDS refunds.',
+    moduleId: 'taxes-compliance',
+    level: 'Intermediate',
+    durationMinutes: 5,
+    questions: byModule('taxes-compliance'),
+  },
+  {
+    id: 'quiz-fraud-safety',
+    title: 'Fraud Defense & Helpline 1930',
+    description: 'Spot digital arrest calls, remote-access apps, cloned profiles, and RBI Ombudsman rights.',
+    moduleId: 'fraud-safety',
+    level: 'Beginner',
+    durationMinutes: 4,
+    questions: byModule('fraud-safety'),
+  },
+  {
+    id: 'quiz-life-planning',
+    title: 'Business, Retirement & Legacy Mastery',
+    description: 'Challenge yourself on business cash separation, Net Worth, retirement corpus, Wills, and Udyam.',
+    moduleId: 'business-retirement',
+    level: 'Advanced',
+    durationMinutes: 5,
+    questions: byModule('business-retirement'),
+  },
+  {
+    id: 'quiz-mastery-challenge',
+    title: 'PocketSaathi Mixed Mastery Challenge',
+    description: '12 cross-module scenario questions combining banking, UPI, credit, investing, insurance, and fraud safety.',
+    level: 'Advanced',
+    durationMinutes: 8,
+    questions: [
+      ASSESSMENT_QUESTIONS[2],
+      ASSESSMENT_QUESTIONS[8],
+      ASSESSMENT_QUESTIONS[13],
+      ASSESSMENT_QUESTIONS[17],
+      ASSESSMENT_QUESTIONS[18],
+      ASSESSMENT_QUESTIONS[22],
+      ASSESSMENT_QUESTIONS[26],
+      ASSESSMENT_QUESTIONS[31],
+      ASSESSMENT_QUESTIONS[37],
+      ASSESSMENT_QUESTIONS[40],
+      ASSESSMENT_QUESTIONS[43],
+      ASSESSMENT_QUESTIONS[48],
+    ],
+  },
+];
+
+export const getQuizById = (id: string): QuizPack | undefined =>
+  QUIZ_PACKS.find((q) => q.id === id);
