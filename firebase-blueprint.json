@@ -1,0 +1,172 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private PocketSaathi learner profile and progress state (no raw email/PII stored in Firestore).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "language": { "type": "string", "enum": ["en", "hi", "ta", "te"] },
+        "completedFeatures": { "type": "array", "description": "Up to 100 completed lesson IDs." },
+        "bookmarkedFeatures": { "type": "array", "description": "Up to 100 bookmarked lesson IDs." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "language", "completedFeatures", "bookmarkedFeatures", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Saved PocketSaathi AI Assistant conversation message belonging to an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 8000 },
+        "model": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "role", "text", "createdAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Saved quiz result attempt for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "quizId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "quizTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "level": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "score": { "type": "number" },
+        "correct": { "type": "number" },
+        "total": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "quizId", "quizTitle", "level", "score", "correct", "total", "createdAt"]
+    },
+    "AssessmentSnapshot": {
+      "title": "AssessmentSnapshot",
+      "description": "Saved financial knowledge assessment result snapshot.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "mode": { "type": "string", "enum": ["full", "quick"] },
+        "overallScore": { "type": "number" },
+        "totalCorrect": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "totalSkipped": { "type": "number" },
+        "moduleScores": { "type": "array", "description": "Up to 10 module score summaries." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "mode", "overallScore", "totalCorrect", "totalQuestions", "totalSkipped", "moduleScores", "createdAt"]
+    },
+    "SimulatorRun": {
+      "title": "SimulatorRun",
+      "description": "Saved multi-month Money Life Simulator outcome.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "profileId": { "type": "string", "enum": ["student", "professional", "family", "business"] },
+        "profileTitle": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "monthsPlayed": { "type": "number" },
+        "finalBalance": { "type": "number" },
+        "finalEmergency": { "type": "number" },
+        "savingsRate": { "type": "number" },
+        "goalReached": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "profileId", "profileTitle", "monthsPlayed", "finalBalance", "finalEmergency", "savingsRate", "goalReached", "createdAt"]
+    },
+    "LessonNote": {
+      "title": "LessonNote",
+      "description": "Personal per-lesson study note owned by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "featureId": { "type": "string" },
+        "text": { "type": "string", "maxLength": 4000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "featureId", "text", "updatedAt"]
+    },
+    "Feedback": {
+      "title": "Feedback",
+      "description": "User feedback, bug report, or content suggestion reviewed by admin.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "category": { "type": "string", "enum": ["feedback", "bug", "suggestion", "contact"] },
+        "name": { "type": "string", "maxLength": 80 },
+        "subject": { "type": "string", "maxLength": 140 },
+        "message": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "reviewed", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "category", "name", "subject", "message", "status", "createdAt"]
+    },
+    "ContentSettings": {
+      "title": "ContentSettings",
+      "description": "Admin-managed publish controls and custom FAQ entries.",
+      "type": "object",
+      "properties": {
+        "unpublishedLessonIds": { "type": "array" },
+        "unpublishedModuleIds": { "type": "array" },
+        "customFaqs": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["unpublishedLessonIds", "unpublishedModuleIds", "customFaqs", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Opt-in privacy-safe leaderboard row with display name and scores only.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "displayName": { "type": "string", "maxLength": 40 },
+        "overallScore": { "type": "number" },
+        "completedCount": { "type": "number" },
+        "streakCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "displayName", "overallScore", "completedCount", "streakCount", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private learner profile & progress document owned by userId."
+    },
+    "/users/{userId}/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Saved PocketSaathi AI Assistant messages owned by userId."
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Saved quiz attempts owned by userId."
+    },
+    "/users/{userId}/assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/AssessmentSnapshot" },
+      "description": "Saved assessment snapshots owned by userId."
+    },
+    "/users/{userId}/simulatorRuns/{runId}": {
+      "schema": { "$ref": "#/entities/SimulatorRun" },
+      "description": "Saved Money Life Simulator runs owned by userId."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/LessonNote" },
+      "description": "Personal lesson notes owned by userId."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/Feedback" },
+      "description": "Feedback, bug reports, and suggestions (verified users create; admin manages)."
+    },
+    "/contentSettings/{docId}": {
+      "schema": { "$ref": "#/entities/ContentSettings" },
+      "description": "Global publish controls and custom FAQs (public read; admin write)."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Opt-in leaderboard entries with no email/PII."
+    }
+  }
+}

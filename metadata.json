@@ -1,0 +1,6 @@
+{
+  "name": "PocketSaathi 2.0",
+  "description": "Understand Money. Manage Money. Grow Financially. A beginner-friendly, personalized financial education platform with 10 modules, 95 lessons, 50-question assessment, 16 calculators, and multi-month money life simulator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
